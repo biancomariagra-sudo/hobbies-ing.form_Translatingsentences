@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism English Mastery — Prof. Maria Grazia Bianco</title>
+    <style>
+        :root {
+            /* Design Tokens */
+            --primary-neon: #FF007F;
+            --secondary-pink: #FF4DA6;
+            --accent-cyan: #00F5FF;
+            --bg-deep: #0a0006;
+            --bg-darker: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 0, 127, 0.3);
+            --text-bright: #ffffff;
+            --text-muted: #b0b0b0;
+            --success-glow: #39FF14;
+            --error-glow: #FF3131;
+            
+            /* Shadows & Glows */
+            --neon-glow: 0 0 15px rgba(255, 0, 127, 0.5);
+            --rim-glow: inset 0 0 15px rgba(255, 0, 127, 0.1);
+            --surface-blur: blur(16px);
+            
+            /* Spacing */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 48px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #1a0010 0%, #050505 100%);
+            color: var(--text-bright);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 14pt;
+        }
+
+        /* Noise Texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Navigation */
+        .nav-island {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: var(--surface-blur);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-bright);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-neon);
+            text-shadow: var(--neon-glow);
+            transform: scale(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: var(--space-md);
+            background: linear-gradient(to bottom, rgba(0,0,0,0), var(--bg-deep)), 
+                        url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2070&auto=format&fit=crop') center/cover;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            text-transform: uppercase;
+            color: var(--primary-neon);
+            text-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .badge-pill {
+            background: var(--primary-neon);
+            padding: 5px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Main Content Container */
+        .page-section {
+            display: none;
+            padding: 120px var(--space-md) 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glass Panes */
+        .glass-pane {
+            background: var(--glass-bg);
+            backdrop-filter: var(--surface-blur) saturate(140%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            box-shadow: var(--rim-glow);
+        }
+
+        h2 {
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            margin-bottom: var(--space-md);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Images */
+        .content-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin: var(--space-md) 0;
+            border: 1px solid var(--glass-border);
+            mask-image: linear-gradient(to bottom, black 80%, transparent);
+        }
+
+        .img-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Translation Input Styles */
+        .exercise-item {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .exercise-item:last-child { border-bottom: none; }
+
+        .translation-input {
+            background: rgba(0,0,0,0.4);
+            color: white;
+            border: 1px solid var(--glass-border);
+            padding: 12px 16px;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .translation-input:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(255,0,127,0.2);
+            background: rgba(0,0,0,0.6);
+        }
+
+        .solution-text {
+            display: none;
+            font-size: 0.95rem;
+            color: var(--accent-cyan);
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-pink));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+        }
+
+        .btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--primary-neon);
+            margin-right: 10px;
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        /* Feedback Styles */
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .correct-ans { border: 2px solid var(--success-glow); animation: pulse 1s infinite; }
+        .wrong-ans { border: 2px solid var(--error-glow); animation: shake 0.5s; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(57, 255, 20, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-island">
+        <div style="color: var(--primary-neon); font-weight: bold; font-size: 0.8rem;">TRAVEL ENG</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')" id="nav-home">Home</a></li>
+            <li><a href="#" onclick="showSection('theory')" id="nav-theory">Theory</a></li>
+            <li><a href="#" onclick="showSection('index')" id="nav-index">Exercises</a></li>
+            <li><a href="#" onclick="showSection('closing')" id="nav-closing">Finish</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION: HOME -->
+    <section id="home" class="page-section active" style="padding:0; max-width: 100%;">
+        <div class="hero">
+            <div class="badge-pill">A1-A2 TRAVEL ENGLISH</div>
+            <h1>Translation Practice</h1>
+            <p style="max-width: 600px; margin: 0 auto var(--space-md); color: var(--text-muted);">
+                Can you translate these 50 essential tourism phrases? Type your answers and check your accuracy.
+            </p>
+            <button class="btn" onclick="showSection('theory')">Review Theory ✨</button>
+            <div style="margin-top: 40px; font-size: 0.8rem; letter-spacing: 2px;">
+                site designed by prof. MARIA GRAZIA BIANCO — 2026
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: THEORY -->
+    <section id="theory" class="page-section">
+        <h2>📚 Grammar Recap</h2>
+        <div class="glass-pane">
+            <p>Before you start translating, remember these key patterns used throughout the exercises:</p>
+            <table style="width:100%; margin:20px 0; border-collapse:collapse;">
+                <tr style="border-bottom:1px solid var(--glass-border);">
+                    <td style="padding:10px;"><strong>Likes/Dislikes</strong></td>
+                    <td style="padding:10px;">I like/love + <em>-ing</em> (I love travelling)</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--glass-border);">
+                    <td style="padding:10px;"><strong>Negative</strong></td>
+                    <td style="padding:10px;">I don't like + <em>-ing</em> (I don't like waiting)</td>
+                </tr>
+                <tr>
+                    <td style="padding:10px;"><strong>Questions</strong></td>
+                    <td style="padding:10px;">Do you like + <em>-ing</em>? (Do you like flying?)</td>
+                </tr>
+            </table>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop" alt="Digital learning" class="content-img">
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('home')">Back Home</button>
+            <button class="btn" onclick="showSection('index')">Ready to Translate ➡️</button>
+        </div>
+    </section>
+
+    <!-- SECTION: EXERCISES INDEX -->
+    <section id="index" class="page-section">
+        <h2>🎯 Exercise Modules</h2>
+        <div class="glass-pane">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                <button class="btn" onclick="showSection('ex1')">Module 1 (1-10)</button>
+                <button class="btn" onclick="showSection('ex2')">Module 2 (11-20)</button>
+                <button class="btn" onclick="showSection('ex3')">Module 3 (21-30)</button>
+                <button class="btn" onclick="showSection('ex4')">Module 4 (31-40)</button>
+                <button class="btn" onclick="showSection('ex5')">Module 5 (41-50)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCISE TEMPLATES (Dynamically Filled) -->
+    <section id="ex1" class="page-section">
+        <div class="badge-pill">Module 1/5</div>
+        <h2>📝 Translation Test (1-10)</h2>
+        <div class="glass-pane">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop" alt="Nature" class="content-img">
+            <div id="container-ex1"></div>
+            <button class="btn" onclick="checkExercise(1)">Check Module 1 ✅</button>
+            <button class="btn btn-secondary" onclick="toggleSolutions(1)">Toggle Solutions 💡</button>
+            <div id="feedback-ex1" class="feedback"></div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('index')">Index</button>
+            <button class="btn" onclick="showSection('ex2')">Next ➡️</button>
+        </div>
+    </section>
+
+    <section id="ex2" class="page-section">
+        <div class="badge-pill">Module 2/5</div>
+        <h2>📝 Translation Test (11-20)</h2>
+        <div class="glass-pane">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop" alt="Luxury Hotel" class="content-img">
+            <div id="container-ex2"></div>
+            <button class="btn" onclick="checkExercise(2)">Check Module 2 ✅</button>
+            <button class="btn btn-secondary" onclick="toggleSolutions(2)">Toggle Solutions 💡</button>
+            <div id="feedback-ex2" class="feedback"></div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('ex1')">Back</button>
+            <button class="btn" onclick="showSection('ex3')">Next ➡️</button>
+        </div>
+    </section>
+
+    <section id="ex3" class="page-section">
+        <div class="badge-pill">Module 3/5</div>
+        <h2>📝 Translation Test (21-30)</h2>
+        <div class="glass-pane">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932&auto=format&fit=crop" alt="Sardinia" class="content-img">
+            <div id="container-ex3"></div>
+            <button class="btn" onclick="checkExercise(3)">Check Module 3 ✅</button>
+            <button class="btn btn-secondary" onclick="toggleSolutions(3)">Toggle Solutions 💡</button>
+            <div id="feedback-ex3" class="feedback"></div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('ex2')">Back</button>
+            <button class="btn" onclick="showSection('ex4')">Next ➡️</button>
+        </div>
+    </section>
+
+    <section id="ex4" class="page-section">
+        <div class="badge-pill">Module 4/5</div>
+        <h2>📝 Translation Test (31-40)</h2>
+        <div class="glass-pane">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2071&auto=format&fit=crop" alt="Forest" class="content-img">
+            <div id="container-ex4"></div>
+            <button class="btn" onclick="checkExercise(4)">Check Module 4 ✅</button>
+            <button class="btn btn-secondary" onclick="toggleSolutions(4)">Toggle Solutions 💡</button>
+            <div id="feedback-ex4" class="feedback"></div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('ex3')">Back</button>
+            <button class="btn" onclick="showSection('ex5')">Next ➡️</button>
+        </div>
+    </section>
+
+    <section id="ex5" class="page-section">
+        <div class="badge-pill">Module 5/5</div>
+        <h2>📝 Translation Test (41-50)</h2>
+        <div class="glass-pane">
+            <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" alt="History" class="content-img">
+            <div id="container-ex5"></div>
+            <button class="btn" onclick="checkExercise(5)">Check Module 5 ✅</button>
+            <button class="btn btn-secondary" onclick="toggleSolutions(5)">Toggle Solutions 💡</button>
+            <div id="feedback-ex5" class="feedback"></div>
+        </div>
+        <div class="nav-controls">
+            <button class="btn btn-secondary" onclick="showSection('ex4')">Back</button>
+            <button class="btn" onclick="showSection('closing')">Finalize 🏁</button>
+        </div>
+    </section>
+
+    <!-- SECTION: CLOSING -->
+    <section id="closing" class="page-section">
+        <div class="glass-pane" style="text-align: center; padding: 60px;">
+            <h2 style="justify-content: center;">🎉 Final Results!</h2>
+            <p id="final-stats" style="font-size: 1.4rem; margin-bottom: 30px;">Complete the exercises to see your stats.</p>
+            <p style="color: var(--text-muted); margin-bottom: 40px;">Excellent work on finishing this Tourism English training session.</p>
+            <button class="btn" onclick="showSection('home')">Restart Training</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>site designed by prof. MARIA GRAZIA BIANCO — 2026</p>
+    </footer>
+
+    <script>
+        const data = [
+            { id: 1, it: "Amo viaggiare e visitare nuove città.", en: "I love travelling and visiting new cities." },
+            { id: 2, it: "Vivo in Sardegna ma mi piace lavorare nel turismo.", en: "I live in Sardinia but I like working in tourism." },
+            { id: 3, it: "Lavoro in un hotel e mi piace parlare con i turisti.", en: "I work in a hotel and I like talking to tourists." },
+            { id: 4, it: "Non mi piace cucinare, ma mi piace mangiare nei ristoranti.", en: "I don't like cooking, but I like eating in restaurants." },
+            { id: 5, it: "Ti piace viaggiare in Italia?", en: "Do you like travelling in Italy?" },
+            { id: 6, it: "Amo ascoltare musica mentre viaggio.", en: "I love listening to music while travelling." },
+            { id: 7, it: "Non mi piace lavorare la sera.", en: "I don't like working in the evening." },
+            { id: 8, it: "Ti piace incontrare nuove persone?", en: "Do you like meeting new people?" },
+            { id: 9, it: "Amo scattare foto quando visito una città.", en: "I love taking photos when I visit a city." },
+            { id: 10, it: "Non mi piace guidare di notte.", en: "I don't like driving at night." },
+            { id: 11, it: "Ti piace lavorare in un ristorante o in un hotel?", en: "Do you like working in a restaurant or in a hotel?" },
+            { id: 12, it: "Lavoro come receptionist e mi piace aiutare i turisti.", en: "I work as a receptionist and I like helping tourists." },
+            { id: 13, it: "Non mi piace lavorare negli aeroporti.", en: "I don't like working in airports." },
+            { id: 14, it: "Ti piace visitare musei?", en: "Do you like visiting museums?" },
+            { id: 15, it: "Amo leggere quando viaggio.", en: "I love reading when I travel." },
+            { id: 16, it: "Non mi piace fare shopping durante i viaggi.", en: "I don't like shopping during trips." },
+            { id: 17, it: "Ti piace mangiare cibo locale?", en: "Do you like eating local food?" },
+            { id: 18, it: "Amo incontrare persone di altri paesi.", en: "I love meeting people from other countries." },
+            { id: 19, it: "Non mi piace volare.", en: "I don't like flying." },
+            { id: 20, it: "Ti piace parlare inglese con i turisti?", en: "Do you like speaking English with tourists?" },
+            { id: 21, it: "Amo visitare piccoli villaggi.", en: "I love visiting small villages." },
+            { id: 22, it: "Non mi piace lavorare nei fine settimana.", en: "I don't like working at weekends." },
+            { id: 23, it: "Ti piace cucinare per i tuoi amici?", en: "Do you like cooking for your friends?" },
+            { id: 24, it: "Amo guardare film in inglese.", en: "I love watching films in English." },
+            { id: 25, it: "Non mi piace aspettare negli aeroporti.", en: "I don't like waiting in airports." },
+            { id: 26, it: "Ti piace viaggiare in treno?", en: "Do you like travelling by train?" },
+            { id: 27, it: "Amo camminare nelle città storiche.", en: "I love walking in historic cities." },
+            { id: 28, it: "Non mi piace lavorare in ufficio.", en: "I don't like working in an office." },
+            { id: 29, it: "Ti piace studiare le lingue?", en: "Do you like studying languages?" },
+            { id: 30, it: "Amo visitare monumenti storici.", en: "I love visiting historic monuments." },
+            { id: 31, it: "Non mi piace prendere il taxi.", en: "I don't like taking taxis." },
+            { id: 32, it: "Ti piace fotografare i paesaggi?", en: "Do you like photographing landscapes?" },
+            { id: 33, it: "Amo incontrare turisti nel mio lavoro.", en: "I love meeting tourists in my job." },
+            { id: 34, it: "Non mi piace fare riunioni lunghe.", en: "I don't like having long meetings." },
+            { id: 35, it: "Ti piace lavorare con persone di altri paesi?", en: "Do you like working with people from other countries?" },
+            { id: 36, it: "Amo esplorare nuove città.", en: "I love exploring new cities." },
+            { id: 37, it: "Non mi piace parlare al telefono.", en: "I don't like talking on the phone." },
+            { id: 38, it: "Ti piace viaggiare per lavoro?", en: "Do you like travelling for work?" },
+            { id: 39, it: "Amo visitare ristoranti tipici.", en: "I love visiting typical restaurants." },
+            { id: 40, it: "Non mi piace guidare nel traffico.", en: "I don't like driving in traffic." },
+            { id: 41, it: "Ti piace lavorare con i turisti?", en: "Do you like working with tourists?" },
+            { id: 42, it: "Amo scoprire nuove culture.", en: "I love discovering new cultures." },
+            { id: 43, it: "Non mi piace lavorare negli uffici turistici affollati.", en: "I don't like working in crowded tourist offices." },
+            { id: 44, it: "Ti piace consigliare ristoranti ai visitatori?", en: "Do you like recommending restaurants to visitors?" },
+            { id: 45, it: "Amo raccontare ai turisti la storia della mia città.", en: "I love telling tourists the history of my city." },
+            { id: 46, it: "Non mi piace prendere autobus pieni.", en: "I don't like taking crowded buses." },
+            { id: 47, it: "Ti piace imparare nuove lingue?", en: "Do you like learning new languages?" },
+            { id: 48, it: "Amo lavorare nel settore del turismo.", en: "I love working in the tourism sector." },
+            { id: 49, it: "Non mi piace viaggiare in inverno.", en: "I don't like travelling in winter." },
+            { id: 50, it: "Ti piace visitare luoghi famosi?", en: "Do you like visiting famous places?" }
+        ];
+
+        function showSection(id) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const navLink = document.getElementById('nav-' + id);
+            if(navLink) navLink.classList.add('active');
+        }
+
+        function createExercise(exNum, startIndex, endIndex) {
+            const container = document.getElementById(`container-ex${exNum}`);
+            const slice = data.slice(startIndex, endIndex);
+
+            slice.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'exercise-item';
+                div.innerHTML = `
+                    <span><strong>${item.id}.</strong> ${item.it}</span>
+                    <input type="text" class="translation-input" id="q-${item.id}" placeholder="Type English translation here..." autocomplete="off">
+                    <div class="solution-text" id="sol-${item.id}">Correct: ${item.en}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function normalize(str) {
+            return str.trim().toLowerCase().replace(/[.,?!]/g, "");
+        }
+
+        function checkExercise(exNum) {
+            const startIndex = (exNum - 1) * 10;
+            const endIndex = startIndex + 10;
+            const slice = data.slice(startIndex, endIndex);
+            let score = 0;
+
+            slice.forEach(item => {
+                const input = document.getElementById(`q-${item.id}`);
+                const userVal = normalize(input.value);
+                const correctVal = normalize(item.en);
+
+                if (userVal === correctVal && userVal !== "") {
+                    input.style.borderColor = "var(--success-glow)";
+                    input.style.boxShadow = "0 0 10px rgba(57, 255, 20, 0.4)";
+                    score++;
+                } else {
+                    input.style.borderColor = "var(--error-glow)";
+                    input.style.boxShadow = "0 0 10px rgba(255, 49, 49, 0.4)";
+                }
+            });
+
+            const feedback = document.getElementById(`feedback-ex${exNum}`);
+            feedback.style.display = "block";
+            feedback.className = `feedback ${score === 10 ? 'correct-ans' : 'wrong-ans'}`;
+            feedback.innerHTML = score === 10 
+                ? `🌟 Amazing! 10/10 perfect translations!` 
+                : `📝 Score: ${score}/10. Check the items highlighted in red. You can use the Solution button to learn.`;
+            
+            updateFinalStats();
+        }
+
+        function toggleSolutions(exNum) {
+            const startIndex = (exNum - 1) * 10;
+            const endIndex = startIndex + 10;
+            const slice = data.slice(startIndex, endIndex);
+            
+            slice.forEach(item => {
+                const solDiv = document.getElementById(`sol-${item.id}`);
+                solDiv.style.display = (solDiv.style.display === "block") ? "none" : "block";
+            });
+        }
+
+        function updateFinalStats() {
+            let totalScore = 0;
+            data.forEach(item => {
+                const input = document.getElementById(`q-${item.id}`);
+                if (input && normalize(input.value) === normalize(item.en)) {
+                    totalScore++;
+                }
+            });
+            document.getElementById('final-stats').innerText = `You have correctly translated ${totalScore} out of 50 phrases.`;
+        }
+
+        window.onload = () => {
+            createExercise(1, 0, 10);
+            createExercise(2, 10, 20);
+            createExercise(3, 20, 30);
+            createExercise(4, 30, 40);
+            createExercise(5, 40, 50);
+        };
+    </script>
+</body>
+</html>
